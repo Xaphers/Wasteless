@@ -1,0 +1,10 @@
+# Core API (works out-of-the-box with Pure-Python ML fallback)
+fastapi>=0.115.0
+uvicorn[standard]>=0.32.0
+pydantic>=2.10.0
+python-multipart>=0.0.18
+
+# Optional Accelerated ML Engine (automatically used when installed)
+# pandas>=2.2.3
+# numpy>=2.2.3
+# scikit-learn>=1.6.1

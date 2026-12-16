@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WasteLess AI — Asisten Prediksi Permintaan &amp; Pengurangan Food Waste</title>
+    <meta
+      name="description"
+      content="Dashboard WasteLess berbasis AI untuk memprediksi permintaan restoran, menyusun rencana produksi dapur, dan menekan food waste (SDG #12 & #13)."
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='7' fill='%2314532D'/%3E%3Cpath d='M22 6C14 6 8 11 7 21C15.5 20.5 22 15.5 22 6Z' fill='%2310B981'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/styles.css?v=20261215" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <!-- Desktop Sidebar -->
+      <aside class="sidebar" aria-label="Navigasi utama">
+        <div class="brand-row">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 28 28" width="24" height="24" fill="none">
+              <path
+                d="M22.5 5.5C14 5.5 7.5 10.5 6.5 21.5C15.5 21 22.5 15.5 22.5 5.5Z"
+                fill="currentColor"
+                fill-opacity="0.22"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M6.5 21.5C10 16 14 12.5 19.5 9.5"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+            </svg>
+          </div>
+          <div>
+            <div class="brand-title">WasteLess</div>
+            <div class="brand-sub">Asisten Dapur Berbasis AI</div>
+          </div>
+        </div>
+
+        <div class="sidebar-block">
+          <label class="field-label" for="sidebar-branch-select">Cabang Restoran</label>
+          <select id="sidebar-branch-select" class="select-input"></select>
+        </div>
+
+        <div class="sidebar-block">
+          <label class="field-label" for="sidebar-date-input">Tanggal Rencana Masak</label>
+          <input id="sidebar-date-input" type="date" class="text-input" />
+        </div>
+
+        <nav class="nav-list" role="tablist" aria-label="Modul WasteLess">
+          <button class="nav-btn active" data-tab="overview" id="nav-overview" role="tab">
+            <span class="nav-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                <rect x="14" y="14" width="7" height="7" rx="1.5" />
+              </svg>
+            </span>
+            <span>Ringkasan</span>
+          </button>
+
+          <button class="nav-btn" data-tab="forecast" id="nav-forecast" role="tab">
+            <span class="nav-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 17l6-6 4 4 8-8" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M17 7h4v4" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+            <span>Prediksi Permintaan</span>
+          </button>
+
+          <button class="nav-btn" data-tab="production" id="nav-production" role="tab">
+            <span class="nav-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9 11l3 3L22 4" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" stroke-linecap="round" />
+              </svg>
+            </span>
+            <span>Rencana Masak</span>
+            <span class="nav-badge" id="nav-pending-badge" style="display: none">0</span>
+          </button>
+
+          <button class="nav-btn" data-tab="waste" id="nav-waste" role="tab">
+            <span class="nav-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 6h18" stroke-linecap="round" />
+                <path d="M8 6V4h8v2" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+              </svg>
+            </span>
+            <span>Pantau Limbah</span>
+          </button>
+
+          <button class="nav-btn" data-tab="ai" id="nav-ai" role="tab">
+            <span class="nav-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="4" y="4" width="16" height="16" rx="2" />
+                <path d="M9 9h6v6H9z" />
+                <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3" />
+              </svg>
+            </span>
+            <span>Model AI</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="ai-status-card" id="sidebar-ai-card">
+            <div class="ai-status-head">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span>Model AI Aktif</span>
+            </div>
+            <div class="ai-status-meta" id="sidebar-model-meta">Memuat model AI...</div>
+          </div>
+          <div class="sdg-note">
+            Mendukung <strong>SDG #12</strong> &amp; <strong>SDG #13</strong>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Workspace -->
+      <div class="main-wrap">
+        <header class="topbar">
+          <div class="topbar-left">
+            <div class="mobile-brand">
+              <span class="mobile-brand-name">WasteLess</span>
+            </div>
+            <select id="mobile-branch-select" class="select-input mobile-only" aria-label="Pilih cabang"></select>
+            <span class="pill pill-amber" title="Dataset awal merupakan simulasi berlabel untuk demonstrasi dan validasi">
+              Data Simulasi (180 Hari)
+            </span>
+            <span class="freshness-text" id="data-freshness-text">Memuat data...</span>
+          </div>
+          <div class="topbar-right">
+            <button class="btn btn-ghost btn-sm" id="btn-show-guide" type="button">
+              Panduan Alur Harian
+            </button>
+            <button class="btn btn-outline btn-sm" id="btn-refresh-all" type="button">
+              Muat Ulang
+            </button>
+          </div>
+        </header>
+
+        <main id="app-content" class="content-area">
+          <div class="loading-box">
+            <div class="spinner"></div>
+            <p>Menyiapkan dashboard WasteLess AI...</p>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="mobile-nav" aria-label="Navigasi seluler">
+      <button class="mnav-btn active" data-tab="overview" type="button">
+        <span>Ringkas</span>
+      </button>
+      <button class="mnav-btn" data-tab="forecast" type="button">
+        <span>Prediksi</span>
+      </button>
+      <button class="mnav-btn" data-tab="production" type="button">
+        <span>Masak</span>
+      </button>
+      <button class="mnav-btn" data-tab="waste" type="button">
+        <span>Limbah</span>
+      </button>
+      <button class="mnav-btn" data-tab="ai" type="button">
+        <span>Model AI</span>
+      </button>
+    </nav>
+
+    <!-- Modal Container -->
+    <div id="modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="modal-card" id="modal-card"></div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+    <script src="/static/app.js?v=20261215"></script>
+  </body>
+</html>
